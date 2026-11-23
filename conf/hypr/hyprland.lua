@@ -145,6 +145,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("wl-paste --watch cliphist store")
     hl.exec_cmd("hypridle")
     hl.exec_cmd("hyprsunset")
+    hl.exec_cmd("command -v wayvnc >/dev/null && wayvnc")
     hl.exec_cmd("~/.local/bin/sunset-control daemon")
     -- polkit-gnome path: Arch, then Ubuntu (policykit-1-gnome)
     for _, agent in ipairs({
