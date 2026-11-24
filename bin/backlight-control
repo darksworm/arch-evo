@@ -1,21 +1,51 @@
 #!/usr/bin/env bash
-# Backlight control with dunstify OSD feedback
-# Usage: backlight-control {up|down}
 set -euo pipefail
 
-case "${1:-}" in
-    up)
-        brightnessctl set +5%
-        ;;
-    down)
-        brightnessctl set 5%-
-        ;;
-    *)
-        echo "Usage: backlight-control {up|down}"
-        exit 1
-        ;;
-esac
+readonly StepPercent=5
 
-brightness=$(brightnessctl -m | cut -d, -f4 | tr -d '%')
-dunstify -a "brightness" -u low -h string:x-dunst-stack-tag:brightness \
-    -h int:value:"$brightness" "󰃟 Brightness: ${brightness}%" -t 1500
+main() {
+    local direction=${1:-}
+    [[ $direction == up || $direction == down ]] || usage
+
+    local device max current target
+    device=$(first_backlight_device)
+    max=$(<"/sys/class/backlight/$device/max_brightness")
+    current=$(<"/sys/class/backlight/$device/brightness")
+    target=$(stepped_brightness "$direction" "$current" "$max")
+
+    set_brightness_via_logind "$device" "$target"
+    show_osd $((target * 100 / max))
+}
+
+usage() {
+    echo "Usage: backlight-control {up|down}" >&2
+    exit 1
+}
+
+first_backlight_device() {
+    local paths=(/sys/class/backlight/*)
+    basename "${paths[0]}"
+}
+
+stepped_brightness() {
+    local direction=$1 current=$2 max=$3
+    local step=$((max * StepPercent / 100))
+    local lowest_visible=$((max / 100))
+    local target
+    if [[ $direction == up ]]; then target=$((current + step)); else target=$((current - step)); fi
+    ((target > max)) && target=$max
+    ((target < lowest_visible)) && target=$lowest_visible
+    echo "$target"
+}
+
+set_brightness_via_logind() {
+    busctl call org.freedesktop.login1 /org/freedesktop/login1/session/auto \
+        org.freedesktop.login1.Session SetBrightness ssu backlight "$1" "$2"
+}
+
+show_osd() {
+    dunstify -a "brightness" -u low -h string:x-dunst-stack-tag:brightness \
+        -h int:value:"$1" "󰃟 Brightness: $1%" -t 1500
+}
+
+main "$@"
