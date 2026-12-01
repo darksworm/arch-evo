@@ -22,5 +22,8 @@ deploy_config "${CONF_DIR}/scratchd/config.toml" "${HOME}/.config/scratchd/confi
 # keeps obexd from stalling blueman (the bluetooth scratchpad) at startup
 deploy_config "${CONF_DIR}/systemd/obex.service.d/no-phonebook.conf" "${HOME}/.config/systemd/user/obex.service.d/no-phonebook.conf"
 systemctl --user daemon-reload
+# awatcher (autostarted by hyprland.lua) is a release binary in ~/.local/bin, installed by hand
+deploy_config "${CONF_DIR}/awatcher/config.toml" "${HOME}/.config/awatcher/config.toml"
+deploy_config "${CONF_DIR}/awatcher/bundle-config.toml" "${HOME}/.config/awatcher/bundle-config.toml"
 
 log "Hyprland installed — pick it from the session menu (gear icon) on the GDM login screen"
