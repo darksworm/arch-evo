@@ -4,3 +4,5 @@
 *.swo
 *~
 SentinelAgent_*.deb
+__pycache__/
+*.pyc
