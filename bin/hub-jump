@@ -1,0 +1,6 @@
+#!/bin/sh
+# Jump tmux to the hub window's router pane (pane 0). If already there, flip to the dashboard (pane 1).
+# Bound to the star key (Hyprland) and F12 (tmux).
+tmux if-shell -F '#{&&:#{==:#{window_name},hub},#{==:#{pane_index},0}}' \
+  'select-pane -t =hub.1' \
+  'select-window -t =hub ; select-pane -t =hub.0'

@@ -238,6 +238,9 @@ hl.bind("XF86AudioPrev",          hl.dsp.exec_cmd("playerctl previous"),     { l
 hl.bind("XF86MonBrightnessUp",    hl.dsp.exec_cmd("backlight-control up"),   { locked = true, repeating = true })
 hl.bind("XF86MonBrightnessDown",  hl.dsp.exec_cmd("backlight-control down"), { locked = true, repeating = true })
 
+-- hub: the star key (keyd: bookmarks = XF86Favorites) jumps to the hub router pane; again flips to the dashboard
+hl.bind("XF86Favorites", hl.dsp.exec_cmd("~/Dev/arch-evo/bin/hub-jump"))
+
 -- workspaces (5-9)
 for i = 5, 9 do
     hl.bind(mod .. " + " .. i,            hl.dsp.focus({ workspace = i }))
