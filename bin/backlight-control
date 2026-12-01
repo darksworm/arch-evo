@@ -32,6 +32,10 @@ stepped_brightness() {
     local step=$((max * StepPercent / 100))
     local lowest_visible=$((max / 100))
     local target
+    if [[ $direction == down ]] && ((current <= lowest_visible)); then
+        echo 0
+        return
+    fi
     if [[ $direction == up ]]; then target=$((current + step)); else target=$((current - step)); fi
     ((target > max)) && target=$max
     ((target < lowest_visible)) && target=$lowest_visible
