@@ -16,8 +16,8 @@ import sys
 
 ROWS, COLS = 8, 6
 HYPER = 0x0D00  # C(A(G(kc))) — LCTL|LALT|LGUI in the QK_MODS range
-KC = {"A": 0x04, "C": 0x06, "D": 0x07, "F": 0x09, "G": 0x0A, "H": 0x0B,
-      "S": 0x16, "T": 0x17, "V": 0x19, "Q": 0x14, "W": 0x1A, "Z": 0x1D, "ENT": 0x28, "TAB": 0x2B, "SPC": 0x2C,
+KC = {"A": 0x04, "B": 0x05, "C": 0x06, "D": 0x07, "F": 0x09, "G": 0x0A, "H": 0x0B,
+      "S": 0x16, "T": 0x17, "V": 0x19, "Q": 0x14, "W": 0x1A, "Y": 0x1C, "Z": 0x1D, "ENT": 0x28, "TAB": 0x2B, "SPC": 0x2C,
       "COMM": 0x36, "DOT": 0x37}
 NO, TRNS = 0x0000, 0x0001
 
@@ -32,7 +32,7 @@ CHANGES = [
     (3, 2, 0, NO,     TRNS,            "Esc+LShift  NO    -> TRNS (Shift for move-to-ws)"),
     (3, 2, 3, 0x0D0F, HYPER | KC["C"], "Esc+C  Hyper+L    -> Hyper+C (zen)"),
     (3, 2, 4, 0x0D16, HYPER | KC["V"], "Esc+V  Hyper+S    -> Hyper+V (clipboard)"),
-    (3, 2, 5, 0x0D06, NO,              "Esc+B  Hyper+C    -> NO"),
+    (3, 2, 5, (0x0D06, NO), HYPER | KC["B"], "Esc+B  Hyper+C/NO -> Hyper+B (bluetooth)"),
     (3, 6, 5, 0x0D07, NO,              "Esc+N  Hyper+D    -> NO (discord gone)"),
     (3, 6, 3, 0x0D09, HYPER | KC["COMM"], "Esc+,  Hyper+F    -> Hyper+, (monitor -1)"),
     (3, 0, 0, TRNS,   HYPER | KC["TAB"], "Esc+Tab TRNS      -> Hyper+Tab (prev ws)"),
@@ -44,7 +44,8 @@ CHANGES = [
     (3, 6, 2, TRNS,   HYPER | KC["DOT"], "Esc+.  TRNS       -> Hyper+. (monitor +1)"),
     (3, 7, 4, TRNS,   HYPER | KC["ENT"], "Esc+Enter thumb TRNS -> Hyper+Return (foot)"),
     (3, 2, 1, 0x7824, HYPER | KC["Z"], "Esc+Z  RGB key       -> Hyper+Z (fullscreen)"),
-    (1, 2, 1, 0x081D, TRNS,            "L1 Z   Super+Z    -> TRNS"),
+    (3, 4, 5, 0x782B, HYPER | KC["Y"], "Esc+Y  RGB key       -> Hyper+Y (slack)"),
+    (1, 2, 1, 0x081D, TRNS,           "L1 Z   Super+Z    -> TRNS"),
     (1, 0, 5, 0x0817, TRNS,            "L1 T   Super+T    -> TRNS"),
     (1, 2, 3, 0x0806, TRNS,            "L1 C   Super+C    -> TRNS"),
     (1, 2, 4, 0x0819, TRNS,            "L1 V   Super+V    -> TRNS"),
