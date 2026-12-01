@@ -15,3 +15,5 @@ export PATH="${KREW_ROOT:-$HOME/.krew}/bin:${PATH}"
 
 # GPG
 export GPG_TTY=$(tty)
+
+export CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1
