@@ -19,5 +19,8 @@ mise exec rust -- cargo install --locked --root "${HOME}/.local" --git https://g
 log "Deploying Hyprland config..."
 deploy_config "${CONF_DIR}/hypr/hyprland.lua" "${HOME}/.config/hypr/hyprland.lua"
 deploy_config "${CONF_DIR}/scratchd/config.toml" "${HOME}/.config/scratchd/config.toml"
+# keeps obexd from stalling blueman (the bluetooth scratchpad) at startup
+deploy_config "${CONF_DIR}/systemd/obex.service.d/no-phonebook.conf" "${HOME}/.config/systemd/user/obex.service.d/no-phonebook.conf"
+systemctl --user daemon-reload
 
 log "Hyprland installed — pick it from the session menu (gear icon) on the GDM login screen"
