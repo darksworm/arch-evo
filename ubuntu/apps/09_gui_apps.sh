@@ -40,4 +40,7 @@ VESKTOP_TAG=$(gh_latest_tag Vencord/Vesktop)
 install_deb_url \
     "https://github.com/Vencord/Vesktop/releases/download/${VESKTOP_TAG}/vesktop_${VESKTOP_TAG#v}_amd64.deb"
 
+# ── Ghostty: installed by hand; its config uses the hub's shader from ~/.claude/skills/hub
+deploy_config "${CONF_DIR}/ghostty/config.ghostty" "${HOME}/.config/ghostty/config.ghostty"
+
 log "GUI applications installed"
